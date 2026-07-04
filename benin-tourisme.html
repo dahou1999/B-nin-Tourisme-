@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bénin — Cotonou, Ouidah, Abomey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#12213D;
+    --indigo-deep:#0A1526;
+    --terracotta:#C1502E;
+    --terracotta-deep:#8E3A1F;
+    --gold:#E3A62F;
+    --palm:#2F5233;
+    --bone:#F2ECDC;
+    --ink:#0B0D10;
+    --line: rgba(242,236,220,0.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--indigo-deep);
+    color:var(--bone);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.1rem 5vw;
+    background:linear-gradient(to bottom, rgba(10,21,38,0.9), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .logo{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex; gap:2rem; font-size:0.85rem;}
+  .nav-links a{text-decoration:none; opacity:0.85; transition:opacity .2s;}
+  .nav-links a:hover, .nav-links a:focus-visible{opacity:1; color:var(--gold);}
+  @media (max-width:700px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 5vw;
+    position:relative;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(227,166,47,0.10), transparent 45%),
+      radial-gradient(ellipse at 85% 80%, rgba(193,80,46,0.18), transparent 50%),
+      var(--indigo-deep);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(242,236,220,0.035) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(-45deg, rgba(227,166,47,0.035) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .hero-content{position:relative; max-width:900px;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.6rem);
+    line-height:0.98;
+    margin:0.6rem 0 1.3rem;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+    display:block;
+  }
+  .hero p.lede{
+    max-width:560px;
+    font-size:1.08rem;
+    color:rgba(242,236,220,0.85);
+    margin-bottom:2.2rem;
+  }
+  .cta-row{display:flex; gap:1rem; flex-wrap:wrap; align-items:center;}
+  .btn{
+    display:inline-block;
+    padding:0.85rem 1.6rem;
+    border-radius:2px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border:1px solid var(--gold);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover, .btn:focus-visible{transform:translateY(-2px);}
+  .btn-solid{background:var(--gold); color:var(--ink); font-weight:600;}
+  .btn-ghost{color:var(--bone);}
+
+  .scroll-hint{
+    position:absolute; bottom:2.2rem; left:5vw;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;
+    color:rgba(242,236,220,0.5);
+    display:flex; align-items:center; gap:0.6rem;
+  }
+  .scroll-hint::after{
+    content:""; width:1px; height:30px; background:rgba(242,236,220,0.4);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ---------- WHY SECTION ---------- */
+  .why{
+    padding:6rem 5vw;
+    background:var(--indigo-deep);
+    border-top:1px solid var(--line);
+  }
+  .why h2{font-size:clamp(1.7rem,3.4vw,2.6rem); max-width:700px; margin-bottom:3rem;}
+  .why-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:2px; background:var(--line);
+  }
+  .why-item{
+    background:var(--indigo-deep); padding:2rem 1.6rem;
+  }
+  .why-item .mark{
+    font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:0.75rem;
+    display:block; margin-bottom:1rem;
+  }
+  .why-item h3{font-size:1.15rem; margin-bottom:0.6rem; font-weight:600;}
+  .why-item p{font-size:0.92rem; color:rgba(242,236,220,0.75);}
+
+  /* ---------- JOURNEY / ROUTE ---------- */
+  .journey-intro{
+    padding:5rem 5vw 2rem;
+    text-align:center;
+  }
+  .journey-intro h2{font-size:clamp(1.8rem,4vw,3rem); margin-bottom:0.8rem;}
+  .journey-intro p{color:rgba(242,236,220,0.7); max-width:520px; margin:0 auto;}
+
+  .route-rail{
+    max-width:60px; margin:0 auto; position:relative; height:70px;
+  }
+  .route-rail::before{
+    content:""; position:absolute; left:50%; top:0; bottom:0; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--gold) 0 6px, transparent 6px 12px);
+    transform:translateX(-50%);
+  }
+
+  /* ---------- CITY CHAPTERS ---------- */
+  .chapter{
+    position:relative;
+    padding:5rem 5vw 6rem;
+    scroll-margin-top:70px;
+  }
+  .chapter.cotonou{ background:linear-gradient(180deg, var(--indigo-deep), var(--indigo)); }
+  .chapter.ouidah{ background:linear-gradient(180deg, var(--indigo), var(--terracotta-deep)); }
+  .chapter.abomey{ background:linear-gradient(180deg, var(--terracotta-deep), #201406); }
+
+  .chapter-inner{max-width:1080px; margin:0 auto;}
+  .stamp-row{display:flex; align-items:center; gap:1.4rem; margin-bottom:2rem;}
+  .stamp{
+    width:78px; height:78px; border-radius:50%;
+    border:2px dashed var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem; text-align:center; letter-spacing:0.05em;
+    color:var(--gold); text-transform:uppercase;
+    flex-shrink:0;
+    transform:rotate(-8deg);
+    opacity:0; transform:rotate(-8deg) scale(0.7);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .stamp.visible{opacity:1; transform:rotate(-8deg) scale(1);}
+  .stamp-label{font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(242,236,220,0.6);}
+
+  .chapter h2{font-size:clamp(2.2rem,5.5vw,4rem); margin-bottom:1.4rem;}
+  .chapter .desc{max-width:640px; color:rgba(242,236,220,0.88); font-size:1.02rem; margin-bottom:2.6rem;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:3rem;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.04em;
+    padding:0.45rem 0.85rem; border:1px solid var(--line); border-radius:999px;
+    color:rgba(242,236,220,0.8);
+  }
+
+  .spots{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1.6rem;
+  }
+  .spot{
+    border-left:2px solid var(--gold);
+    padding:0.3rem 0 0.3rem 1.2rem;
+  }
+  .spot .num{font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--gold); display:block; margin-bottom:0.4rem;}
+  .spot h3{font-size:1.15rem; margin-bottom:0.4rem; font-weight:600;}
+  .spot p{font-size:0.92rem; color:rgba(242,236,220,0.78);}
+
+  /* ---------- GALLERY (illustrated placeholders) ---------- */
+  .gallery{margin-top:3.5rem;}
+  .gallery-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.4rem;}
+  .gallery-head h3{font-family:'Bricolage Grotesque', sans-serif; font-size:1.3rem; font-weight:700;}
+  .gallery-head p{font-size:0.85rem; color:rgba(242,236,220,0.55); max-width:360px;}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1.4rem;
+  }
+  figure.gallery-card{margin:0;}
+  .frame{
+    aspect-ratio:4/3;
+    border-radius:4px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    display:flex; align-items:flex-end;
+  }
+  .frame::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 18px);
+  }
+  .frame .tag{
+    position:relative; z-index:1;
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:rgba(255,255,255,0.9);
+    padding:0.9rem 1rem; text-shadow:0 1px 4px rgba(0,0,0,0.4);
+  }
+  .frame-amazone{background:radial-gradient(circle at 30% 20%, #7A3A1F, #12213D 75%);}
+  .frame-bioguera{background:radial-gradient(circle at 70% 25%, #C1502E, #0A1526 75%);}
+  .frame-marina{background:linear-gradient(160deg, #1B3A5C, #E3A62F 130%);}
+  .frame-fidjrosse{background:linear-gradient(180deg, #2F5233 0%, #E3A62F 55%, #12213D 100%);}
+  figcaption{margin-top:0.7rem;}
+  figcaption .cap-title{font-weight:600; font-size:0.98rem; display:block; margin-bottom:0.2rem;}
+  figcaption .cap-desc{font-size:0.85rem; color:rgba(242,236,220,0.7);}
+
+  /* ---------- PRACTICAL INFO ---------- */
+  .practical{
+    padding:6rem 5vw;
+    background:#160D05;
+    border-top:1px solid var(--line);
+  }
+  .practical h2{font-size:clamp(1.8rem,3.6vw,2.8rem); margin-bottom:3rem; max-width:600px;}
+  .info-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:2.4rem;
+  }
+  .info-card .eyebrow{display:block; margin-bottom:0.6rem;}
+  .info-card h3{font-size:1.1rem; margin-bottom:0.5rem;}
+  .info-card p{font-size:0.9rem; color:rgba(242,236,220,0.75);}
+
+  footer{
+    padding:3rem 5vw; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem;
+    color:rgba(242,236,220,0.45);
+    border-top:1px solid var(--line);
+    background:#0B0703;
+  }
+  footer a{color:var(--gold); text-decoration:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .stamp{transition:none;}
+    .scroll-hint::after{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BÉNIN<span>·</span>VOYAGE</div>
+  <div class="nav-links">
+    <a href="#cotonou">Cotonou</a>
+    <a href="#ouidah">Ouidah</a>
+    <a href="#abomey">Abomey</a>
+    <a href="#pratique">Infos pratiques</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">Afrique de l'Ouest · Golfe de Guinée</span>
+    <h1>Le Bénin<br><em>berceau du Vodun<br>et des rois d'Abomey</em></h1>
+    <p class="lede">Trois villes, trois visages d'un même pays : la capitale économique bouillonnante de Cotonou, la mémoire sacrée d'Ouidah, et la grandeur royale d'Abomey. Un voyage court à faire, immense à vivre.</p>
+    <div class="cta-row">
+      <a href="#cotonou" class="btn btn-solid">Commencer le voyage</a>
+      <a href="#pratique" class="btn btn-ghost">Infos pratiques</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Faites défiler</div>
+</section>
+
+<section class="why">
+  <span class="eyebrow">Pourquoi le Bénin</span>
+  <h2>Un petit pays qui porte l'histoire de tout un continent — et de sa diaspora.</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="mark">01</span>
+      <h3>Racine du Vodun</h3>
+      <p>Le Bénin est considéré comme le pays d'origine du culte Vodun, célébré chaque 10 janvier lors d'une fête nationale à Ouidah.</p>
+    </div>
+    <div class="why-item">
+      <span class="mark">02</span>
+      <h3>Royaume du Dahomey</h3>
+      <p>Abomey fut la capitale d'un des royaumes les plus puissants d'Afrique de l'Ouest, du XVIIe au XIXe siècle.</p>
+    </div>
+    <div class="why-item">
+      <span class="mark">03</span>
+      <h3>Mémoire et résilience</h3>
+      <p>La Route des Esclaves à Ouidah retrace un chapitre douloureux de l'histoire mondiale, aujourd'hui lieu de recueillement et de transmission.</p>
+    </div>
+    <div class="why-item">
+      <span class="mark">04</span>
+      <h3>Lacs, plages et villages lacustres</h3>
+      <p>Entre lagunes, cocotiers et villages sur pilotis, le littoral bénino offre un tout autre rythme de voyage.</p>
+    </div>
+  </div>
+</section>
+
+<div class="journey-intro">
+  <span class="eyebrow">L'itinéraire</span>
+  <h2>Un triangle à parcourir</h2>
+  <p>Cotonou, Ouidah et Abomey forment un axe d'environ 140 km, facilement reliable en une semaine, en voiture ou en taxi collectif.</p>
+</div>
+<div class="route-rail"></div>
+
+<!-- COTONOU -->
+<section class="chapter cotonou" id="cotonou">
+  <div class="chapter-inner">
+    <div class="stamp-row">
+      <div class="stamp" data-stamp>COTONOU<br>◆</div>
+      <span class="stamp-label">Étape 1 — Capitale économique</span>
+    </div>
+    <h2>Cotonou</h2>
+    <p class="desc">La ville la plus animée du pays : marchés à ciel ouvert, art contemporain, zémidjans (taxis-motos) et une lagune qui n'est jamais loin. Cotonou est le point de départ naturel de tout voyage au Bénin.</p>
+    <div class="chips">
+      <span class="chip">Aéroport international</span>
+      <span class="chip">Franc CFA (XOF)</span>
+      <span class="chip">Climat tropical humide</span>
+    </div>
+    <div class="spots">
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Marché Dantokpa</h3>
+        <p>L'un des plus grands marchés à ciel ouvert d'Afrique de l'Ouest : textiles, épices, artisanat et le fameux marché aux tissus et gris-gris.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Fondation Zinsou</h3>
+        <p>Centre d'art contemporain africain, expositions gratuites et engagées, une vitrine de la création béninoise et panafricaine.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Route des Pêches</h3>
+        <p>Le front de mer entre Cotonou et Ouidah : plages de sable, cocoteraies et adresses en bord de lagune.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Ganvié, la "Venise de l'Afrique"</h3>
+        <p>Village lacustre bâti sur pilotis au milieu du lac Nokoué, accessible en pirogue depuis Abomey-Calavi, à une trentaine de minutes de Cotonou.</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-head">
+        <h3>Vues de Cotonou</h3>
+        <p>Illustrations de repère en attendant vos propres photos — voir la note en bas de page.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <div class="frame frame-amazone"><span class="tag">Statue de l'Amazone</span></div>
+          <figcaption>
+            <span class="cap-title">L'Amazone</span>
+            <span class="cap-desc">Immense statue en bronze de 30 mètres, érigée sur le boulevard de la Marina en hommage aux guerrières du royaume du Dahomey.</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="frame frame-bioguera"><span class="tag">Statue de Bio Guéra</span></div>
+          <figcaption>
+            <span class="cap-title">Bio Guéra</span>
+            <span class="cap-desc">Sur la même esplanade, statue rendant hommage à ce chef de résistance bariba face à la colonisation, figure de la fierté nationale.</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="frame frame-marina">
+            <img src="images/boulevard-marina.png" alt="Vue aérienne du Boulevard de la Marina à Cotonou, avec son rond-point planté aux couleurs du Bénin" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+            <span class="tag" style="position:relative; z-index:2; background:linear-gradient(to top, rgba(0,0,0,0.55), transparent); width:100%;">Boulevard de la Marina</span>
+          </div>
+          <figcaption>
+            <span class="cap-title">Boulevard de la Marina</span>
+            <span class="cap-desc">La grande avenue en bord de lagune, réaménagée avec pistes cyclables et espaces verts, considérée comme l'une des plus belles d'Afrique de l'Ouest.</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="frame frame-fidjrosse"><span class="tag">Plage de Fidjrossè</span></div>
+          <figcaption>
+            <span class="cap-title">Plages de Fidjrossè</span>
+            <span class="cap-desc">Le quartier balnéaire de Cotonou : longue plage de sable, cocotiers et adresses en bord d'océan, prisée en fin de semaine.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUIDAH -->
+<section class="chapter ouidah" id="ouidah">
+  <div class="chapter-inner">
+    <div class="stamp-row">
+      <div class="stamp" data-stamp>OUIDAH<br>◆</div>
+      <span class="stamp-label">Étape 2 — Mémoire et spiritualité</span>
+    </div>
+    <h2>Ouidah</h2>
+    <p class="desc">À 42 km de Cotonou, Ouidah est le cœur spirituel du pays : ancien comptoir portugais, capitale historique du Vodun, et point de départ de millions de personnes déportées vers les Amériques.</p>
+    <div class="chips">
+      <span class="chip">42 km de Cotonou</span>
+      <span class="chip">Fête du Vodun · 10 janvier</span>
+      <span class="chip">± 1h de route</span>
+    </div>
+    <div class="spots">
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>La Porte du Non-Retour</h3>
+        <p>Monument face à l'océan marquant l'ancien point d'embarquement des personnes réduites en esclavage, dernier lieu foulé sur le sol africain.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Route des Esclaves</h3>
+        <p>Parcours mémoriel de 4 km entre la ville et la plage, jalonné de statues et de sanctuaires racontant cette page d'histoire.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Forêt sacrée de Kpassè</h3>
+        <p>Bois sacré dédié au fondateur mythique de Ouidah, peuplé de statues vodun et d'arbres centenaires.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Temple des Pythons</h3>
+        <p>Sanctuaire dédié au culte du python royal, situé juste en face de la basilique catholique de la ville — symbole du syncrétisme religieux béninois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOMEY -->
+<section class="chapter abomey" id="abomey">
+  <div class="chapter-inner">
+    <div class="stamp-row">
+      <div class="stamp" data-stamp>ABOMEY<br>◆</div>
+      <span class="stamp-label">Étape 3 — Cité royale</span>
+    </div>
+    <h2>Abomey</h2>
+    <p class="desc">À une centaine de kilomètres au nord, Abomey fut la capitale du royaume du Dahomey pendant près de trois siècles. Ses palais royaux, classés au patrimoine mondial de l'UNESCO, racontent la puissance d'une dynastie et de ses redoutables guerrières, les Agojiés.</p>
+    <div class="chips">
+      <span class="chip">≈ 145 km de Cotonou</span>
+      <span class="chip">UNESCO depuis 1985</span>
+      <span class="chip">Artisanat des tentures appliquées</span>
+    </div>
+    <div class="spots">
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Palais royaux d'Abomey</h3>
+        <p>Ensemble de palais construits par les douze rois du Dahomey, ornés de bas-reliefs racontant batailles et symboles royaux.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Musée Historique d'Abomey</h3>
+        <p>Installé dans les anciens palais, il conserve trônes, portes sculptées et objets rituels de la cour royale.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Sur les traces des Agojiés</h3>
+        <p>Abomey fut le siège du célèbre régiment féminin du royaume du Dahomey, dont l'histoire a inspiré de nombreux récits contemporains.</p>
+      </div>
+      <div class="spot">
+        <span class="num">—</span>
+        <h3>Ateliers de tentures appliquées</h3>
+        <p>Quartier d'artisans perpétuant l'art textile qui narrait autrefois les exploits des rois — de belles pièces à rapporter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="practical" id="pratique">
+  <span class="eyebrow">Avant de partir</span>
+  <h2>Ce qu'il faut savoir avant d'atterrir à Cotonou</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="eyebrow">Langue</span>
+      <h3>Français, langues locales</h3>
+      <p>Le français est la langue officielle. Le fon, le yoruba et le bariba sont largement parlés selon les régions.</p>
+    </div>
+    <div class="info-card">
+      <span class="eyebrow">Monnaie</span>
+      <h3>Franc CFA (XOF)</h3>
+      <p>Monnaie commune à plusieurs pays d'Afrique de l'Ouest, arrimée à l'euro. Le liquide reste indispensable hors des grandes villes.</p>
+    </div>
+    <div class="info-card">
+      <span class="eyebrow">Santé</span>
+      <h3>Vaccin fièvre jaune</h3>
+      <p>La vaccination contre la fièvre jaune est exigée à l'entrée sur le territoire. Renseignez-vous auprès d'un centre de vaccinations internationales avant le départ.</p>
+    </div>
+    <div class="info-card">
+      <span class="eyebrow">Quand partir</span>
+      <h3>Saison sèche, de novembre à février</h3>
+      <p>Période la plus agréable pour circuler, avec un climat plus sec et des températures modérées.</p>
+    </div>
+    <div class="info-card">
+      <span class="eyebrow">Se déplacer</span>
+      <h3>Taxis, zémidjans, location de voiture</h3>
+      <p>Les zémidjans (taxis-motos) couvrent les trajets courts en ville ; pour l'axe Cotonou–Ouidah–Abomey, taxi privé ou voiture avec chauffeur sont recommandés.</p>
+    </div>
+    <div class="info-card">
+      <span class="eyebrow">Entrée sur le territoire</span>
+      <h3>Visa</h3>
+      <p>Les conditions de visa varient selon la nationalité ; vérifiez les modalités auprès d'une ambassade du Bénin ou du site officiel avant de réserver votre voyage.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Bénin · Cotonou — Ouidah — Abomey · Site d'information touristique<br><br>
+  Certaines vignettes sont encore des repères stylisés (pas des photographies) : envoyez d'autres photos pour compléter la galerie.
+</footer>
+
+<script>
+  const stamps = document.querySelectorAll('[data-stamp]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.4 });
+  stamps.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
